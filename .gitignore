@@ -1,0 +1,23 @@
+# Byte-compiled / cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Dataset audio & gambar mentah GTZAN (ukuran besar)
+Data/genres_original/
+Data/images_original/
+Data/features_30_sec.csv
+Data/features_3_sec.csv
+*.wav
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
