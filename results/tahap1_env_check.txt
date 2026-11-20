@@ -1,0 +1,42 @@
+=== TAHAP 1: VERIFIKASI ENVIRONMENT (mesin) ===
+Python Executable : C:\Users\Pongo\Documents\KULIAH\SEMESTER-7\matkul\Pembelajaran Machine\program\mesin\Scripts\python.exe
+Python Version    : 3.13.2 (3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)])
+
+--- Versi Pustaka Terpasang ---
+numpy      : 2.5.5
+scipy      : 1.18.1
+librosa    : 1.0.1
+pandas     : 3.1.1
+streamlit  : 1.67.0
+matplotlib : 3.11.2
+
+--- Pengecekan KN-04 (scikit-learn) ---
+sklearn: NOT INSTALLED (KN-04 OK)
+
+--- Uji Fungsi np.percentile ---
+np.percentile([1, 2, 3, 4], [50], method='linear') = [2.5] (OK)
+
+--- Uji Fungsi librosa (MFCC & Fourier Tempogram) ---
+melspectrogram shape          : (40, 597) (OK)
+fourier_tempogram shape       : (257, 91), dtype=complex64 (OK)
+fourier_tempo_frequencies len : 257, valid [30..300 BPM] count=23 (OK)
+
+--- Daftar Isi Direktori Root ---
+  [DIR]  .git
+  [FILE] .gitignore
+  [DIR]  Data
+  [FILE] README.md
+  [FILE] app.py
+  [FILE] context.md
+  [FILE] eda_gtzan.ipynb
+  [DIR]  mesin
+  [FILE] requirements.txt
+  [DIR]  results
+  [DIR]  src
+  [FILE] train.py
+
+--- Daftar Isi Direktori src/ ---
+  [FILE] __init__.py
+  [FILE] features.py
+  [FILE] metrics.py
+  [FILE] models.py
