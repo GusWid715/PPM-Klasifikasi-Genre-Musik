@@ -1,0 +1,44 @@
+=== TAHAP 2 (REVISI): VERIFIKASI MODUL src/features.py ===
+Jumlah FEATURE_NAMES : 42
+Contoh nama fitur    : mfcc_mean_0, mfcc_mean_19, mfcc_std_0, mfcc_std_19, tempo_mean, tempo_std
+
+--- 1. Uji Ekstraksi 2 Berkas Audio Valid (blues & rock) ---
+File       : Data\genres_original\blues\blues.00000.wav
+  Validasi : ok=True, sr=22050, dur=30.01s, msg='Berkas audio valid.'
+  Fitur    : shape=(42,), dtype=float64, has_NaN_or_Inf=False
+  Tempo    : tempo_mean=146.2249 BPM, tempo_std=43.9636 BPM
+File       : Data\genres_original\rock\rock.00000.wav
+  Validasi : ok=True, sr=22050, dur=30.01s, msg='Berkas audio valid.'
+  Fitur    : shape=(42,), dtype=float64, has_NaN_or_Inf=False
+  Tempo    : tempo_mean=188.8477 BPM, tempo_std=59.4813 BPM
+
+--- 2. Uji Konsistensi path vs io.BytesIO ---
+Validasi BytesIO : ok=True, dur=30.01s, stream_pos_preserved=True (pos=17)
+allclose(atol=1e-6) : True (max_abs_diff=0.000e+00)
+
+--- 3. Uji num_features=40 vs num_features=42 ---
+feat_40 shape=(40,), dtype=float64
+feat_42 shape=(42,), dtype=float64
+40 elemen pertama identik (array_equal): True
+
+--- 4. Uji Skenario Penolakan Validasi (BB-02 s.d. BB-05 + Header WAV Palsu) ---
+[BB-02] test.mp3 (bukan .wav)                 -> is_valid=False | msg='Format berkas tidak didukung. Harap unggah berkas audio berformat .wav.'
+[BB-03] kosong.wav (0 byte)                   -> is_valid=False | msg='Berkas audio kosong (0 byte) dan tidak dapat diproses.'
+[BB-03] palsu.wav (header ID3, pos=5)         -> is_valid=False | msg='Isi berkas bukan format WAV yang valid (header RIFF/WAVE tidak ditemukan).'
+[BB-03] corrupt_body.wav (RIFF/WAVE rusak)    -> is_valid=False | msg='Berkas audio rusak atau tidak dapat dibaca oleh dekoder audio.'
+[BB-03] jazz.00054.wav (GTZAN rusak)          -> is_valid=False | msg='Isi berkas bukan format WAV yang valid (header RIFF/WAVE tidak ditemukan).'
+[GUARD] extract_features_from_path(jazz.00054) -> raised LibsndfileError (OK)
+[BB-04] pendek_10s.wav (dur=10.00s)         -> is_valid=False | msg='Durasi audio (10.00 detik) di luar rentang yang diizinkan (25–35 detik).'
+[BB-04] panjang_40s.wav (dur=40.00s)        -> is_valid=False | msg='Durasi audio (40.00 detik) di luar rentang yang diizinkan (25–35 detik).'
+[BB-05] senyap_30s.wav (amp=0.0001)           -> is_valid=False | msg='Audio tergolong senyap (100.0% sampel memiliki amplitudo < 0.001, batas maksimal 95%).'
+
+--- 5. Uji Penjagaan Defensif (Explicit Guard) di extract_features_from_signal ---
+[GUARD] Sinyal 2 detik (num_features=42)      -> raised ValueError: 'Sinyal terlalu pendek untuk Fourier Tempogram (201 frame novelty < minimum 512 frame).' (OK)
+[GUARD] Sinyal 500 sampel (< N_FFT)           -> raised ValueError: 'Panjang sinyal (500 sampel) kurang dari panjang minimum FFT (1024 sampel).' (OK)
+[GUARD] Sinyal mengandung NaN                 -> raised ValueError: 'Sinyal audio mengandung nilai tidak valid (NaN atau Inf).' (OK)
+
+--- 6. Verifikasi KN-04 & Gaya Koding pada src/features.py ---
+Mengandung impor sklearn        : False (KN-04 OK)
+Mengandung docstring multi-baris: False (STYLE OK)
+
+STATUS KESELURUHAN TAHAP 2 (REVISI): PASSED
