@@ -1,0 +1,30 @@
+=== TAHAP 5B: VERIFIKASI MODUL src/model_rf.py (RandomForest) ===
+Data latih (skala asli tanpa Z-Score) : (799, 42) | Data uji : (200, 42)
+
+--- Uji 1: Kecepatan, Batas Kedalaman, & Performa (3 Konfigurasi) ---
+  n_est=10, max_depth=5  | waktu=0.422s | actual_depth=5 (<= 5: True) | nodes=310 | Acc=0.4600 | Macro F1=0.4066 | mean_max_conf=52.45%
+  n_est=20, max_depth=10 | waktu=7.419s | actual_depth=10 (<= 10: True) | nodes=6748 | Acc=0.6450 | Macro F1=0.6464 | mean_max_conf=45.45%
+  n_est=30, max_depth=10 | waktu=9.339s | actual_depth=10 (<= 10: True) | nodes=10176 | Acc=0.6550 | Macro F1=0.6539 | mean_max_conf=45.30%
+
+--- Uji 2: Proporsi Suara & Inferensi 1D vs 2D pada (n_est=30, max_depth=10) (KF-13) ---
+max(|sum(scores_percent) - 100.0|) : 2.842e-14 (< 1e-6: True)
+argmax(scores_percent) == predict  : True
+1D (10,) vs 2D (1, 42) -> pct_identik=True, pred_identik=True
+
+--- Uji 3: Serialisasi JSON to_list() -> json -> from_list() (KF-05) ---
+Skema 6 kunci lengkap di seluruh 10176 simpul : True
+Prediksi identik sebelum vs sesudah JSON      : True
+max_abs_diff skor sebelum vs sesudah JSON     : 0.000e+00 (== 0.0: True)
+Perkiraan ukuran JSON rf_trees (30 pohon)     : 1062.36 KB
+
+--- Uji 4: Reprodusibilitas Pelatihan Ulang (n_est=20, max_depth=10, seed=42) (KN-02) ---
+Struktur JSON pohon 100% identik : True
+Macro F1 diff                    : 0.000e+00 (== 0.0: True)
+
+--- Uji 5: Verifikasi KN-04, Gaya Koding, & Kepatuhan Queue ---
+Mengandung impor sklearn        : False (KN-04 OK)
+Mengandung impor pandas         : False (PURE NUMPY OK)
+Mengandung docstring multi-baris: False (STYLE OK)
+Menggunakan deque (iteratif)    : True
+
+STATUS KESELURUHAN TAHAP 5B: PASSED
