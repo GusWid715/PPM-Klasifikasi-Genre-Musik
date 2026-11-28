@@ -1,0 +1,43 @@
+=== TAHAP 4: VERIFIKASI MODUL src/metrics.py ===
+
+--- Uji 1: Stratified Split 80:20 pada Data/extracted_features.csv (KF-02) ---
+Total train_idx : 799 | Total test_idx : 200 | Irisan : 0
+Deterministik (seed=42) : train_identik=True, test_identik=True
+Distribusi sampel per kelas (0 s.d. 9):
+  [0] blues      : train=80, test=20
+  [1] classical  : train=80, test=20
+  [2] country    : train=80, test=20
+  [3] disco      : train=80, test=20
+  [4] hiphop     : train=80, test=20
+  [5] jazz       : train=79, test=20
+  [6] metal      : train=80, test=20
+  [7] pop        : train=80, test=20
+  [8] reggae     : train=80, test=20
+  [9] rock       : train=80, test=20
+
+--- Uji 2: Stratified 5-Fold CV pada 799 Data Latih (KF-03) ---
+  Fold 1: train=639, val=160, irisan=0, sampel_per_kelas_val=[16..16] ([16, 16, 16, 16, 16, 16, 16, 16, 16, 16])
+  Fold 2: train=639, val=160, irisan=0, sampel_per_kelas_val=[16..16] ([16, 16, 16, 16, 16, 16, 16, 16, 16, 16])
+  Fold 3: train=639, val=160, irisan=0, sampel_per_kelas_val=[16..16] ([16, 16, 16, 16, 16, 16, 16, 16, 16, 16])
+  Fold 4: train=639, val=160, irisan=0, sampel_per_kelas_val=[16..16] ([16, 16, 16, 16, 16, 16, 16, 16, 16, 16])
+  Fold 5: train=640, val=159, irisan=0, sampel_per_kelas_val=[15..16] ([16, 16, 16, 16, 16, 15, 16, 16, 16, 16])
+Setiap sampel data latih tampil tepat 1x di validasi : True
+
+--- Uji 3: ZScoreScaler & Anti Data Leakage ---
+X_train_scaled : max(|mean|)=4.006e-15, max(|std-1|)=1.554e-15 (< 1e-10: True)
+Kolom variansi nol (=5.0) : sigma=1.0, all_zero=True, finite=True
+Transformasi 1D (42,) vs 2D (1, 42) identik : True
+Serialisasi to_dict() -> from_dict() 100% identik : True
+Guard belum fit -> ValueError: True | Guard dimensi salah -> ValueError: True
+
+--- Uji 4: Metrik Evaluasi & Pembagian Nol (KF-04) ---
+[4a] Prediksi sempurna (10 kelas) : acc=1.0000, mP=1.0000, mR=1.0000, mF1=1.0000 (OK=True)
+[4b] Kasus sintetis terukur (3 kelas) : acc=0.555556, mP=0.555556, mR=0.555556, mF1=0.546032, max_diff_analitis=0.000e+00
+[4c] Kasus pembagian nol (8 kelas kosong) : finite=True, kelas_kosong_0.0=True, acc=0.7500, mF1=0.1467
+
+--- Uji 5: Verifikasi KN-04 & Gaya Koding pada src/metrics.py ---
+Mengandung impor sklearn        : False (KN-04 OK)
+Mengandung impor pandas         : False (PURE NUMPY OK)
+Mengandung docstring multi-baris: False (STYLE OK)
+
+STATUS KESELURUHAN TAHAP 4: PASSED
