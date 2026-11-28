@@ -282,15 +282,24 @@ def halaman_upload(model_bundle):
     )
 
     raw_bytes = None
+    is_valid = False
     if uploaded_file is not None:
         raw_bytes = uploaded_file.getvalue()
         file_size_kb = len(raw_bytes) / 1024.0
         st.write(f"**Nama file:** `{uploaded_file.name}` ({file_size_kb:.1f} KB)")
-        if is_previewable_wav(uploaded_file.name, raw_bytes):
+        # Validasi berjenjang langsung saat berkas diunggah sesuai Gambar 3.10
+        is_valid, val_msg, _, _, _ = validate_audio_file(
+            raw_bytes, uploaded_file.name, check_duration=True
+        )
+        if is_valid:
             st.audio(raw_bytes, format="audio/wav")
+            st.success("File valid dan siap diklasifikasi.")
+        else:
+            st.session_state.pop("hasil", None)
+            st.error(val_msg)
 
-    # Tombol klasifikasi dengan proteksi kondisi kosong dan exception (KN-03)
-    if st.button("Klasifikasi"):
+    # Tombol klasifikasi nonaktif bila berkas tidak valid, namun tetap aktif saat kosong untuk peringatan KN-03
+    if st.button("Klasifikasi", disabled=(uploaded_file is not None and not is_valid)):
         if uploaded_file is None:
             st.session_state.pop("hasil", None)
             st.warning("Harap unggah berkas audio .wav terlebih dahulu sebelum menekan tombol Klasifikasi.")
