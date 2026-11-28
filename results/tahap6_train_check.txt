@@ -1,0 +1,19 @@
+=== TAHAP 6: RINGKASAN PELATIHAN & VERIFIKASI DEFINITION OF DONE ===
+Total waktu eksekusi pelatihan S1-S4 : 293.80 detik
+
+--- Ringkasan Evaluasi 4 Skenario pada 200 Data Uji ---
+  S1 | SVM           | 40 fitur | params=C=10.0, eta=0.001              | CV_F1=0.5677 | Acc=0.5700 | mP=0.5404 | mR=0.5700 | mF1=0.5196
+  S2 | Random Forest | 40 fitur | params=n_estimators=30, max_depth=10  | CV_F1=0.6011 | Acc=0.6250 | mP=0.6233 | mR=0.6250 | mF1=0.6145
+  S3 | SVM           | 42 fitur | params=C=10.0, eta=0.001              | CV_F1=0.5799 | Acc=0.5750 | mP=0.5460 | mR=0.5750 | mF1=0.5396
+  S4 | Random Forest | 42 fitur | params=n_estimators=30, max_depth=10  | CV_F1=0.5806 | Acc=0.6550 | mP=0.6649 | mR=0.6550 | mF1=0.6539 <-- TERPILIH
+
+--- Pemeriksaan Otomatis Definition of Done (7 Poin) ---
+[1] Cek KF-01 (CSV 42 fitur bersih) : PASSED (shape=(999, 45), NaN=0, Inf=0)
+[2] Cek KF-02 (Split 80:20)         : PASSED (train=799, test=200, irisan=0, per_kelas=[20, 20, 20, 20, 20, 20, 20, 20, 20, 20])
+[3] Cek KF-03 & KF-04 (Artefak)     : PASSED (cv=24, summary=4, per_class=40, 4xCM 10x10 sum=200, 4xPNG >0B)
+[4] Cek KF-05 (model.json)          : PASSED (skenario=S4, tipe=Random Forest, num_features=42, ukuran=953.49 KB, reload_identik=True)
+[5] Cek KF-13 (Inferensi 1 sampel)  : PASSED (sum_err=1.421e-14, argmax==pred=6)
+[6] Cek KN-02 (Reprodusibilitas)    : PASSED (f1_run1=0.653898, f1_run2=0.653898, diff=0.000e+00)
+[7] Cek KN-04 (Bebas sklearn)       : PASSED (dipindai 7 berkas .py: ['app.py', 'train.py', 'src\\__init__.py', 'src\\features.py', 'src\\metrics.py', 'src\\model_rf.py', 'src\\model_svm.py'])
+
+STATUS KESELURUHAN TAHAP 6 (DEFINITION OF DONE): PASSED
