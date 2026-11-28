@@ -38,7 +38,8 @@ program/
 ├── src/
 │   ├── __init__.py
 │   ├── features.py             # Validasi berkas WAV (KF-07..10) & ekstraksi 42 fitur (MFCC + Fourier Tempogram)
-│   ├── models.py               # Implementasi mandiri class LinearSVM dan RandomForest
+│   ├── model_svm.py            # Implementasi mandiri class LinearSVM
+│   ├── model_rf.py             # Implementasi mandiri class RandomForest
 │   └── metrics.py              # Implementasi mandiri Stratified Split, Stratified 5-Fold CV, Z-Score, dan Metrik Evaluasi
 ├── results/                    # Output artefak pengujian: skipped_files.txt, cv_tuning_results.csv, test_evaluation_summary.csv, confusion_matrices.json
 ├── train.py                    # Skrip utama Fase Pelatihan & Pengujian (KF-01 s.d. KF-05 & KN-02)
@@ -91,7 +92,7 @@ Setiap berkas audio yang valid diproses utuh tanpa pemotongan atau penambahan:
 
 ---
 
-## 4. SPESIFIKASI ALGORITMA KLASIFIKASI (`src/models.py`)
+## 4. SPESIFIKASI ALGORITMA KLASIFIKASI (`src/model_svm.py` & `src/model_rf.py`)
 
 Urutan baku 10 label genre (indeks `0` s.d. `9`):
 `['blues', 'classical', 'country', 'disco', 'hiphop', 'jazz', 'metal', 'pop', 'reggae', 'rock']`

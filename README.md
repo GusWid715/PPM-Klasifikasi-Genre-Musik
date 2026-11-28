@@ -59,7 +59,8 @@ program/
 ├── src/
 │   ├── __init__.py
 │   ├── features.py             # Modul validasi berkas WAV & ekstraksi fitur akustik
-│   ├── models.py               # Implementasi mandiri LinearSVM dan RandomForest
+│   ├── model_svm.py            # Implementasi mandiri LinearSVM
+│   ├── model_rf.py             # Implementasi mandiri RandomForest
 │   └── metrics.py              # Modul Stratified Split, 5-Fold CV, Z-Score, dan metrik evaluasi
 ├── results/                    # Hasil tuning CV, tabel evaluasi data uji, dan Confusion Matrix
 ├── train.py                    # Skrip utama pelatihan, tuning, pengujian S1-S4, dan ekspor model.json

@@ -1,0 +1,27 @@
+=== TAHAP 5A: VERIFIKASI MODUL src/model_svm.py (LinearSVM) ===
+Data latih : (799, 42) | Data uji : (200, 42)
+
+--- Uji 1: Kecepatan & Konvergensi Rumus Flowchart (eta=0.01, epochs=300) ---
+  C=0.1  | waktu=3.128s | Acc=0.3800 | Macro F1=0.3288 | mean_max_conf=10.76%
+  C=1.0  | waktu=3.132s | Acc=0.3750 | Macro F1=0.3224 | mean_max_conf=19.55%
+  C=10.0 | waktu=3.062s | Acc=0.4000 | Macro F1=0.3909 | mean_max_conf=59.22%
+
+--- Uji 2: Softmax & Inferensi 1D vs 2D pada Model C=1.0 (KF-13) ---
+max(|sum(scores_percent) - 100.0|) : 2.842e-14 (< 1e-6: True)
+argmax(scores_percent) == predict  : True
+1D (10,) vs 2D (1, 10) -> decision_identik=True, pct_identik=True, pred_identik=True
+
+--- Uji 3: Serialisasi JSON to_dict() -> json -> from_dict() (KF-05) ---
+Prediksi identik sebelum vs sesudah JSON : True
+max_abs_diff Softmax sebelum vs sesudah  : 0.000e+00 (== 0.0: True)
+
+--- Uji 4: Reprodusibilitas Pelatihan Ulang (KN-02) ---
+max_abs_diff weights : 0.000e+00 | biases : 0.000e+00 | Macro F1 diff : 0.000e+00
+
+--- Uji 5: Verifikasi KN-04, Gaya Koding, & Struktur Modul ---
+Mengandung impor sklearn        : False (KN-04 OK)
+Mengandung impor pandas         : False (PURE NUMPY OK)
+Mengandung docstring multi-baris: False (STYLE OK)
+src/models.py sudah dihapus     : True
+
+STATUS KESELURUHAN TAHAP 5A: PASSED
