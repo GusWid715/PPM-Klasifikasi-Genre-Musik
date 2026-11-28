@@ -1,0 +1,40 @@
+=== TAHAP 7 (REVISI): VERIFIKASI APLIKASI STREAMLIT (app.py) ===
+
+--- Uji 1: Sintaks, Impor, KN-04, Gaya Koding, & Pemuatan model.json ---
+Kompilasi py_compile(app.py)     : OK
+Mengandung impor sklearn         : False (KN-04 OK)
+Mengandung impor pandas          : False (NO PANDAS OK)
+Mengandung docstring multi-baris : False (STYLE OK)
+Operasi tulis file ke disk       : False (KN-05 OK)
+Tanpa penelusuran pohon ganda    : True (np.argmax langsung dari scores_percent)
+Model dimuat dari model.json     : skenario=S4, tipe=Random Forest, num_features=42
+
+--- Uji 2: Simulasi BB-01 & Benchmark Waktu KN-01 pada 5 Berkas Valid GTZAN ---
+  blues.00000.wav      | pred=blues      | conf= 56.67% | sum=100.00% (err=0.00e+00) | dur=30.01s | waktu=1.472s
+  classical.00000.wav  | pred=classical  | conf= 90.00% | sum=100.00% (err=0.00e+00) | dur=30.01s | waktu=0.058s
+  jazz.00000.wav       | pred=jazz       | conf= 80.00% | sum=100.00% (err=0.00e+00) | dur=30.01s | waktu=0.051s
+  metal.00000.wav      | pred=metal      | conf= 66.67% | sum=100.00% (err=1.42e-14) | dur=30.00s | waktu=0.048s
+  pop.00000.wav        | pred=pop        | conf= 96.67% | sum=100.00% (err=0.00e+00) | dur=30.00s | waktu=0.058s
+Ringkasan Waktu KN-01 (< 10.0s) : rata-rata=0.337s, maksimum=1.472s (PASSED)
+
+--- Uji 3: Simulasi Penolakan BB-02 s.d. BB-05 & Keandalan KN-03 ---
+  [BB-02] lagu.mp3         -> ok=False | waktu=0.000s | msg='Format berkas tidak didukung. Harap unggah berkas audio berformat .wav.'
+  [BB-03] kosong.wav       -> ok=False | waktu=0.000s | msg='Berkas audio kosong (0 byte) dan tidak dapat diproses.'
+  [BB-03] palsu.wav        -> ok=False | waktu=0.000s | msg='Isi berkas bukan format WAV yang valid (header RIFF/WAVE tidak ditemukan).'
+  [BB-03] jazz.00054.wav   -> ok=False | waktu=0.000s | msg='Isi berkas bukan format WAV yang valid (header RIFF/WAVE tidak ditemukan).'
+  [BB-04] pendek_10s.wav   -> ok=False | waktu=0.001s | msg='Durasi audio (10.00 detik) di luar rentang yang diizinkan (25–35 detik).'
+  [BB-04] panjang_40s.wav  -> ok=False | waktu=0.005s | msg='Durasi audio (40.00 detik) di luar rentang yang diizinkan (25–35 detik).'
+  [BB-05] senyap_30s.wav   -> ok=False | waktu=0.004s | msg='Audio tergolong senyap (100.0% sampel memiliki amplitudo < 0.001, batas maksimal 95%).'
+
+--- Uji 4: Uji Khusus Revisi Visual/UX (Skor Seri, Skor 100%, & is_previewable_wav) ---
+[4a] Grafik Skor Seri (blues=30%, rock=30%) : top_bar='Blues', top_color=#2563EB, jumlah_teks_tebal=1 (['30.00%'])
+[4b] Grafik Skor 100.0%                     : xlim=(np.float64(0.0), np.float64(118.0)), xticks=[0.0, 20.0, 40.0, 60.0, 80.0, 100.0], xlim_ok=True, ticks_le_100=True
+[4c] is_previewable_wav                     : blues=True, mp3=False, kosong=False, palsu=False, jazz.00054=False
+
+--- Uji 5: Smoke Test Streamlit Lokal (AppTest & Headless Server) ---
+AppTest halaman Upload          : OK (0 exception)
+AppTest klik kosong (KN-03)     : OK | warning=['Harap unggah berkas audio .wav terlebih dahulu sebelum menekan tombol Klasifikasi.']
+AppTest halaman Hasil           : OK (0 exception) | metrics=[('Genre Prediksi', 'Pop'), ('Skor Keyakinan', '96.67%')]
+Headless Streamlit /_stcore/health : ok=True (body='ok'), server dihentikan bersih.
+
+STATUS KESELURUHAN TAHAP 7 (REVISI): PASSED
