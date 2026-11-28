@@ -1,0 +1,39 @@
+=== TAHAP 3: VERIFIKASI EKSTRAKSI PENUH DATASET GTZAN (KF-01) ===
+Total waktu eksekusi ekstraksi : 80.91 detik
+Total berkas .wav dipindai     : 1000
+Jumlah baris valid di CSV      : 999
+Jumlah berkas dilewati         : 1
+
+--- Isi Lengkap results/skipped_files.txt ---
+Data\genres_original\jazz\jazz.00054.wav | LibsndfileError: Error opening 'Data\\genres_original\\jazz\\jazz.00054.wav': Format not recognised.
+
+--- Dimensi & Struktur DataFrame ---
+Shape Data/extracted_features.csv : (999, 45)
+Jumlah kolom tepat 45             : True (urutan kolom cocok: True)
+Jumlah nilai NaN pada 42 fitur    : 0
+Jumlah nilai Inf pada 42 fitur    : 0
+
+--- Distribusi Berkas Valid per Kelas Genre (0 s.d. 9) ---
+  [0] blues      : 100
+  [1] classical  : 100
+  [2] country    : 100
+  [3] disco      : 100
+  [4] hiphop     : 100
+  [5] jazz       : 99
+  [6] metal      : 100
+  [7] pop        : 100
+  [8] reggae     : 100
+  [9] rock       : 100
+
+--- Statistik Deskriptif tempo_mean & tempo_std ---
+  tempo_mean | min=46.1493, 25%=177.5937, 50%=206.4235, mean=206.2173, 75%=235.2252, max=293.6346, std=42.0937
+  tempo_std  | min=0.0000, 25%=2.9173, 50%=21.8034, mean=28.4787, 75%=50.0329, max=116.3623, std=27.5848
+  Artefak ujung rentang (tempo_mean <= 35.0)               : 0 berkas
+  Artefak ujung rentang (tempo_mean >= 295.0)              : 0 berkas
+  Total berkas di ujung rentang (<= 35.0 atau >= 295.0)    : 0 berkas
+
+--- Verifikasi KN-04 & Gaya Koding pada src/features.py ---
+Mengandung impor sklearn        : False (KN-04 OK)
+Mengandung docstring multi-baris: False (STYLE OK)
+
+STATUS KESELURUHAN TAHAP 3: PASSED

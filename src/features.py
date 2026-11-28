@@ -2,6 +2,7 @@ import io
 import os
 import librosa
 import numpy as np
+import pandas as pd
 from scipy.fftpack import dct
 
 # Konstanta parameter audio, validasi, dan ekstraksi fitur sesuai CONTEXT.md
@@ -23,6 +24,20 @@ N_MFCC = 20
 TEMPOGRAM_WIN_LENGTH = 512
 BPM_MIN = 30.0
 BPM_MAX = 300.0
+
+# Urutan baku 10 label genre dataset GTZAN (indeks 0 s.d. 9)
+GENRE_LABELS = [
+    "blues",
+    "classical",
+    "country",
+    "disco",
+    "hiphop",
+    "jazz",
+    "metal",
+    "pop",
+    "reggae",
+    "rock",
+]
 
 # Daftar baku 42 nama kolom fitur akustik
 FEATURE_NAMES = (
@@ -184,3 +199,53 @@ def extract_features_from_signal(y, sr=TARGET_SR, num_features=42):
 def extract_features_from_path(filepath, num_features=42):
     y, sr = librosa.load(filepath, sr=TARGET_SR, mono=True)
     return extract_features_from_signal(y, sr=sr, num_features=num_features)
+
+
+# Ekstraksi penuh 42 fitur dataset GTZAN ke CSV dan pencatatan berkas gagal (KF-01)
+def extract_dataset_to_csv(
+    dataset_dir=os.path.join("Data", "genres_original"),
+    output_csv=os.path.join("Data", "extracted_features.csv"),
+    skipped_log=os.path.join("results", "skipped_files.txt"),
+):
+    rows = []
+    skipped = []
+    columns = ["filename", "label", "label_idx"] + FEATURE_NAMES
+
+    # Iterasi deterministik mengikuti urutan GENRE_LABELS dan urutan alfabetis berkas .wav
+    for label_idx, genre in enumerate(GENRE_LABELS):
+        genre_dir = os.path.join(dataset_dir, genre)
+        if not os.path.isdir(genre_dir):
+            continue
+        wav_files = sorted(
+            fname for fname in os.listdir(genre_dir) if fname.lower().endswith(".wav")
+        )
+        for fname in wav_files:
+            filepath = os.path.join(genre_dir, fname)
+            rel_path = os.path.join(dataset_dir, genre, fname)
+            try:
+                features = extract_features_from_path(filepath, num_features=42)
+                row = {"filename": fname, "label": genre, "label_idx": label_idx}
+                for col_name, val in zip(FEATURE_NAMES, features):
+                    row[col_name] = float(val)
+                rows.append(row)
+            except Exception as e:
+                skipped.append(f"{rel_path} | {type(e).__name__}: {e}")
+
+    # Pastikan direktori tujuan tersedia lalu simpan CSV hasil ekstraksi dan log berkas gagal
+    out_dir = os.path.dirname(output_csv)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    df = pd.DataFrame(rows, columns=columns)
+    df.to_csv(output_csv, index=False)
+
+    log_dir = os.path.dirname(skipped_log)
+    if log_dir:
+        os.makedirs(log_dir, exist_ok=True)
+    with open(skipped_log, "w", encoding="utf-8") as f:
+        if skipped:
+            f.write("\n".join(skipped) + "\n")
+        else:
+            f.write("0 berkas dilewati\n")
+
+    return len(rows), skipped
+
