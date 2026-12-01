@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from scipy.fftpack import dct
 
-# Konstanta parameter audio, validasi, dan ekstraksi fitur sesuai CONTEXT.md
+# Konstanta parameter audio, validasi, dan ekstraksi fitur
 TARGET_SR = 22050
 MIN_DURATION = 25.0
 MAX_DURATION = 35.0
