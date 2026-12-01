@@ -12,8 +12,6 @@ Proyek ini disusun untuk memenuhi tugas *Project Team Based* mata kuliah Pembela
 ## Tim Penyusun (Kelompok 3)
 **Mata Kuliah:** Pengantar Pembelajasan Mesin
 
-**Mata kuliah:** Pembelajaran Mesin
-
 **Dosen Pengampu:** Luh Arida Ayu Rahning Putri, S.Kom., M.Cs.
 
 | Nama Mahasiswa | NIM |
