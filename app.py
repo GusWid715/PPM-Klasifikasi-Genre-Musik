@@ -302,7 +302,7 @@ def halaman_upload(model_bundle):
     if st.button("Klasifikasi", disabled=(uploaded_file is not None and not is_valid)):
         if uploaded_file is None:
             st.session_state.pop("hasil", None)
-            st.warning("Harap unggah berkas audio .wav terlebih dahulu sebelum menekan tombol Klasifikasi.")
+            st.error("Harap unggah berkas audio .wav terlebih dahulu sebelum menekan tombol Klasifikasi.")
             return
 
         try:
